@@ -1,93 +1,133 @@
 /*
- * FICTIONAL SAMPLE DATA FOR A DENTAL CLINIC DEMO.
- * Every detail below is made up for demonstration only. Replace it with the
- * real clinic's verified name, phone, hours, doctor, reviews and address before
- * presenting it as their website.
+ * DEMO DATA — fictional sample content for a polished clinic website demo.
+ * Replace all sample details with verified business information before launch.
  */
 window.SITE_DATA = {
   meta: {
     isFictionalSample: true,
-    sampleNote: "Fictional sample clinic — replace every detail with the real clinic's verified information."
+    sampleNote: "Fictional demo content. Replace with verified clinic details before launch.",
+    imageNote: "Illustrative stock image — replace with a verified clinic photograph."
   },
 
   business: {
-    name: "Smile Line Dental Studio",
-    tagline: "Gentle dental care, close to home in Soladevanahalli.",
-    phone: "+91 91234 56780",
-    whatsapp: "919123456780",
-    whatsappMessage: "Hi Smile Line Dental Studio, I would like to book an appointment. Are you available this week?",
-    address: "12, Acharya College Road, Soladevanahalli, Bengaluru, Karnataka 560107",
-    locality: "Soladevanahalli, Bengaluru",
-    rating: "4.8",
-    reviewCount: "312",
-    yearsOfPractice: "12+ years",
-    patientsServed: "8,000+ patients",
+    name: "Lumen Dental",
+    tagline: "A calmer way to care for your smile.",
+    phone: "+91 90000 00000",
+    whatsapp: "",
+    whatsappMessage: "Hi Lumen Dental, I would like to request an appointment. Please let me know what is available.",
+    address: "12 Demo Street, Indiranagar, Bengaluru 560038",
+    locality: "Indiranagar, Bengaluru",
+    email: "hello@lumenclinic.example",
+    timezone: "Asia/Kolkata",
+    themeColor: "#173b58",
+    rating: "",
+    reviewCount: "",
+    yearsOfPractice: "",
+    patientsServed: "",
     schemaType: "Dentist",
-    mapQuery: "Acharya College Road, Soladevanahalli, Bengaluru",
-    mapLink: "https://www.google.com/maps/search/?api=1&query=Smile+Line+Dental+Studio+Soladevanahalli+Bengaluru"
+    mapQuery: "Indiranagar, Bengaluru, India",
+    mapLink: "https://www.google.com/maps/search/?api=1&query=Indiranagar%2C%20Bengaluru%2C%20India",
+    social: []
   },
 
   doctor: {
     name: "Dr. Ananya Rao",
-    qualification: "BDS, MDS (Conservative Dentistry)",
+    qualification: "BDS, MDS — Prosthodontics",
     initials: "AR",
-    bio: "Dr. Ananya has spent 12 years treating families around Soladevanahalli. She is known for taking time to explain each step, especially with children and first-time patients.",
-    focus: "Root canals, fillings and preventive care"
+    bio: "A sample clinician profile for this demo. Dr. Rao takes time to explain options and plan care around each patient.",
+    focus: "Restorative and cosmetic dentistry",
+    photo: "assets/clinician.jpg"
   },
 
   hours: [
-    { day: "Monday", slots: [{ start: "09:30", end: "13:00" }, { start: "16:00", end: "20:00" }] },
-    { day: "Tuesday", slots: [{ start: "09:30", end: "13:00" }, { start: "16:00", end: "20:00" }] },
-    { day: "Wednesday", slots: [{ start: "09:30", end: "13:00" }, { start: "16:00", end: "20:00" }] },
-    { day: "Thursday", slots: [{ start: "09:30", end: "13:00" }, { start: "16:00", end: "20:00" }] },
-    { day: "Friday", slots: [{ start: "09:30", end: "13:00" }, { start: "16:00", end: "20:00" }] },
-    { day: "Saturday", slots: [{ start: "09:30", end: "14:00" }] },
+    { day: "Monday", slots: [{ start: "09:00", end: "13:00" }, { start: "14:00", end: "18:00" }] },
+    { day: "Tuesday", slots: [{ start: "09:00", end: "13:00" }, { start: "14:00", end: "18:00" }] },
+    { day: "Wednesday", slots: [{ start: "09:00", end: "13:00" }, { start: "14:00", end: "18:00" }] },
+    { day: "Thursday", slots: [{ start: "09:00", end: "13:00" }, { start: "14:00", end: "18:00" }] },
+    { day: "Friday", slots: [{ start: "09:00", end: "13:00" }, { start: "14:00", end: "18:00" }] },
+    { day: "Saturday", slots: [{ start: "09:00", end: "14:00" }] },
     { day: "Sunday", slots: [] }
   ],
 
   treatments: [
-    { icon: "check", title: "Dental check-up & cleaning", description: "A calm review of your teeth and gums, with a clean-up if you need one." },
-    { icon: "tooth", title: "Root canal treatment", description: "Relief from tooth pain while keeping your natural tooth." },
-    { icon: "sparkle", title: "Teeth whitening", description: "A simple way to lift stains before a big day." },
-    { icon: "align", title: "Braces & aligners", description: "Straightening options for teens and adults." },
-    { icon: "crown", title: "Fillings & crowns", description: "Strong, natural-looking fixes for damaged teeth." },
-    { icon: "child", title: "Kids' dentistry", description: "Gentle care for little ones, with plenty of reassurance." }
+    { icon: "tooth", title: "Routine check-ups", description: "Thorough examinations with clear next steps and no rush." },
+    { icon: "sparkle", title: "Teeth cleaning", description: "Gentle cleaning to keep your smile fresh and comfortable." },
+    { icon: "align", title: "Clear aligners", description: "A discreet way to straighten teeth with guided progress." },
+    { icon: "crown", title: "Crowns & bridges", description: "Thoughtful restorative options for damaged or missing teeth." },
+    { icon: "child", title: "Paediatric dentistry", description: "A patient, reassuring approach for younger visitors." },
+    { icon: "shield", title: "Preventive care", description: "Practical guidance to help prevent problems before they start." }
   ],
 
   bookingSteps: [
-    { title: "Message us on WhatsApp", description: "Tell us what is bothering you. A photo helps us understand before you visit." },
-    { title: "Pick a time that suits you", description: "We will suggest the earliest available slot and confirm it on WhatsApp." },
-    { title: "Walk in", description: "Find us on Acharya College Road. Bring any earlier X-rays if you have them." }
+    { title: "Share a few details", description: "Tell us what you need and when you prefer." },
+    { title: "We prepare your request", description: "Review the summary before sending it." },
+    { title: "Hear from the clinic", description: "Nothing is booked until a person confirms." }
   ],
 
-  reviews: [
-    { text: "Very patient with my daughter. She usually fears dentists, but this visit was calm.", author: "Riya M." },
-    { text: "They explained the root canal clearly before starting. No surprises, and the pain was gone in a day.", author: "Karthik S." },
-    { text: "Easy to reach from the college area. Got a slot the same evening.", author: "Nandini P." }
-  ],
+  reviews: [],
 
   faq: [
-    { q: "Is the first visit free?", a: "The first consultation is chargeable. Please call the clinic for the current consultation fee." },
-    { q: "Do you treat kids?", a: "Yes. We have gentle care for children and first-time patients." },
-    { q: "Do you take insurance?", a: "We accept major insurance and TPA cards. Please bring your policy card and ID." },
-    { q: "Can I book online?", a: "Yes — message us on WhatsApp and we will confirm your slot." }
+    { q: "How do I request an appointment?", a: "Use the form above to share your name, phone number, preferred service and a suitable time. You will see a request summary before anything is sent." },
+    { q: "Is submitting the form a confirmed booking?", a: "No. The form prepares a request only. An appointment is confirmed only after the clinic replies." },
+    { q: "Can I change my preferred time?", a: "Yes. Add alternative times in the message box so the clinic can offer the closest available slot." },
+    { q: "What should I bring to my first visit?", a: "Bring a list of any medicines you take and any previous dental records you have. You can also bring a short list of questions." }
   ],
 
   languages: {
     default: "en",
-    /* Offer Kannada only as a verified Standard/Pro extra. Do not enable until
-       someone who reads Kannada has checked every translated line. */
+    /* Enable a translation only after a fluent reviewer has checked every line. */
     available: [
       { code: "kn", name: "ಕನ್ನಡ", verified: false }
     ]
   },
 
+  media: {
+    hero: "assets/clinic-hero.jpg",
+    care: "assets/care-team.jpg",
+    portrait: "assets/clinician.jpg"
+  },
+
+  approach: [
+    { title: "Clear conversations", description: "Understand your options before you decide." },
+    { title: "Patient-first pacing", description: "Questions are welcome, at every step." },
+    { title: "A calm setting", description: "Designed to make visits feel less hurried." }
+  ],
+
+  about: {
+    eyebrow: "About the clinic",
+    title: "Care shaped around people",
+    paragraphs: [
+      "A good visit starts with being heard. We explain what is happening, what the options are and what each one means for your oral health.",
+      "Our approach is practical and unhurried: clear guidance, thoughtful dentistry and space to ask questions whenever you need it."
+    ],
+    points: ["Clear explanations", "Comfortable surroundings", "Respect for your time"]
+  },
+
   labels: {
-    pageTitle: "Smile Line Dental Studio — Demo website",
+    pageTitle: "Lumen Dental — Demo Website",
+    metaDescription: "Fictional dental clinic demo with sample services, hours and an appointment request flow.",
+    demoName: "Lumen Dental",
+    detailsPending: "Details to be confirmed",
     skipToContent: "Skip to content",
-    heroEyebrow: "Dental studio · Soladevanahalli",
-    heroCta: "Book appointment on WhatsApp",
+
+    navServices: "Services",
+    navAbout: "About",
+    navTeam: "Care team",
+    navBooking: "Appointment",
+    navReviews: "Reviews",
+    navContact: "Contact",
+    navBook: "Book appointment",
+    navPrimary: "Primary navigation",
+    menuOpen: "Open navigation menu",
+    menuClose: "Close navigation menu",
+
+    heroEyebrow: "Modern dental care",
+    heroHeadline: "Dental care that feels calm, clear and close to home.",
+    heroDescription: "A considered approach to everyday oral health, with time to ask questions and understand your options.",
+    heroCta: "Request an appointment",
     heroSecondary: "Call the clinic",
+    heroSecondaryAlt: "Find the clinic",
+    heroAssurance: "Fictional demo — sample details shown for presentation",
     today: "Today's timings",
     closedToday: "Closed today",
     openNow: "Open now",
@@ -99,47 +139,108 @@ window.SITE_DATA = {
     patientsLabel: "Patients served",
     reviewsSuffix: "reviews",
     slotSeparator: " · ",
+
+    approachEyebrow: "Our approach",
     quoteMark: "“",
     treatmentsEyebrow: "What we do",
     treatmentsTitle: "Treatments",
     treatmentsSubtitle: "Common concerns we help with.",
-    enquire: "Enquire →",
+    treatmentsEmptyTitle: "Services to be confirmed",
+    treatmentsEmpty: "Service details will appear here once supplied by the clinic.",
+    enquire: "Enquire",
     dayColumn: "Day",
     timingsColumn: "Timings",
     statusColumn: "Status",
-    doctorTitle: "Meet your dentist",
-    doctorBadge: "Your dentist",
-    bookingEyebrow: "Booking",
-    bookingTitle: "How to book",
-    bookingSubtitle: "Three simple steps.",
+
+    doctorTitle: "Meet your care team",
+    doctorBadge: "Sample care team",
+    teamPending: "Clinician details will appear here once verified.",
+
+    bookingEyebrow: "Appointment",
+    bookingTitle: "Request a visit",
+    bookingSubtitle: "Share a few details and we will prepare your request.",
+    bookingAsideTitle: "How it works",
+    bookingAsideNote: "This demo has no live booking service. A request is never treated as a confirmed appointment.",
+    bookingStepsFallback: [
+      { title: "Share your details", description: "Tell us what you need and when you prefer." },
+      { title: "Review the request", description: "Check the prepared message before sending." },
+      { title: "Wait for a reply", description: "Nothing is booked until the clinic responds." }
+    ],
+
+    fieldName: "Your name",
+    fieldPhone: "Phone number",
+    fieldService: "Service",
+    fieldDate: "Preferred date",
+    fieldTime: "Preferred time",
+    fieldMessage: "Anything else? (optional)",
+    chooseService: "Choose a service",
+    chooseTime: "Choose a time",
+    generalEnquiry: "General enquiry",
+    timeMorning: "Morning",
+    timeAfternoon: "Afternoon",
+    timeEvening: "Evening",
+    formSubmit: "Prepare appointment request",
+    formNote: "No appointment is confirmed until the clinic responds.",
+    formError: "Please check the highlighted fields.",
+    formNameError: "Enter your name.",
+    formPhoneError: "Enter a valid phone number with at least 7 digits.",
+    formServiceError: "Choose a service.",
+    formDateError: "Choose a date that is not in the past.",
+    formTimeError: "Choose a preferred time.",
+    formReadyTitle: "Request ready to send",
+    formReadyText: "Copy these details and send them through your preferred contact method. Your appointment is not confirmed until the clinic replies.",
+    formDemoTitle: "No live booking connected",
+    formDemoText: "Copy this request and send it through your preferred contact method. Nothing has been booked yet.",
+    formCopy: "Copy request",
+    formCopied: "Copied",
+    formCopyError: "Select the text and copy it manually.",
+    formOpenWhatsApp: "Send on WhatsApp",
+
     timingsEyebrow: "Plan your visit",
     timingsTitle: "Clinic timings",
-    timingsSubtitle: "We are open on these days.",
+    timingsSubtitle: "Sample hours for this demo.",
+
     reviewsEyebrow: "Reviews",
     reviewsTitle: "What patients say",
-    reviewsSubtitle: "Fictional sample reviews — replace with real ones.",
+    reviewsSubtitle: "Verified patient feedback will appear here.",
+    reviewsEmpty: "No verified testimonials have been supplied for this demo.",
+
     faqEyebrow: "FAQ",
     faqTitle: "Frequently asked questions",
     faqSubtitle: "Common questions from patients.",
+    faqEmpty: "Questions and answers will appear here once supplied by the clinic.",
+    faqEmptyQuestion: "When will FAQs be available?",
     languageLabel: "Language",
-    emergencyTitle: "Dental emergency?",
-    emergencyText: "Tooth pain or a broken tooth? Call us and we will tell you the earliest slot.",
+
+    emergencyEyebrow: "Quick contact",
+    emergencyTitle: "Need urgent help?",
+    emergencyText: "If something is painful or unexpected, get in touch and we will tell you the earliest available slot.",
     emergencyCta: "Call now",
+    emergencyAltCta: "Request a call",
+
     visitEyebrow: "Location",
     visitTitle: "Find us",
-    mapTitle: "Map showing the clinic location",
-    demoNote: "Demo website. Details to be confirmed with the clinic before launch.",
-    visitSubtitle: "We are on Acharya College Road, close to the Acharya Institute gate.",
+    mapTitle: "Illustrative map of the demo area",
+    mapEmpty: "A map will appear once a verified location is added.",
+    visitSubtitle: "Sample location details for this demo.",
     addressTitle: "Address",
+    phoneTitle: "Phone",
+    emailTitle: "Email",
     directions: "Get directions",
     call: "Call",
     whatsapp: "WhatsApp",
-    footerNote: "Demo website by Molla Rahil Ajam | 9641100957",
-    sampleNote: "Fictional sample clinic — replace every detail with the real clinic's verified information."
+
+    footerExplore: "Explore",
+    footerServices: "Services",
+    footerContact: "Contact",
+    footerCopyright: "Fictional demo. Replace sample details before launch.",
+    footerNote: "Lumen Dental is a fictional sample business.",
+    sampleNote: "Fictional demo content. Replace all sample details and stock photography with verified clinic information and images.",
+    demoNote: "Demo website. Details to be confirmed with the clinic before launch."
   },
 
   developer: {
-    name: "Molla Rahil Ajam",
-    number: "9641100957"
+    name: "Demo",
+    number: ""
   }
 };
