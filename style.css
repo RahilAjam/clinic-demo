@@ -189,10 +189,12 @@ p { overflow-wrap: anywhere; }
 }
 .brand__name {
   font-weight: 700;
-  font-size: 0.94rem;
+  font-size: 0.9rem;
   line-height: 1.2;
-  max-width: 13ch;
-  overflow-wrap: anywhere;
+  max-width: 12ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .status {
