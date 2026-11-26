@@ -82,8 +82,8 @@
   function slotsText(day, closedText) {
     if (!day || !day.slots || !day.slots.length) return closedText || l.closedToday || "";
     return day.slots.map(function (s) {
-      return fmtTime(s.start) + " – " + fmtTime(s.end);
-    }).join(" &nbsp;" + esc(l.slotSeparator || "·") + "&nbsp; ");
+      return '<span class="slot">' + fmtTime(s.start) + "&nbsp;–&nbsp;" + fmtTime(s.end) + "</span>";
+    }).join('<span class="slot-sep"> &nbsp;' + esc(l.slotSeparator || "·") + "&nbsp; </span>");
   }
 
   /* current day + time in the business's own timezone (default India) */

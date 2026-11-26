@@ -1,3 +1,5 @@
+*, *::before, *::after { box-sizing: border-box; }
+
 /* ============================================================
    DESIGN TOKENS — one accent, warm neutrals
    ============================================================ */
@@ -827,4 +829,11 @@ h1 { font-size: clamp(2.1rem, 8.6vw, 4.2rem); }
   .timings-table .slots--empty { display: table-cell; }
   .timings-table tr.is-today { box-shadow: none; background: none; }
   .timings-table tr.is-today th, .timings-table tr.is-today td { background: var(--accent-mist); }
+}
+
+/* Keep each time range together; stack ranges on small screens */
+.slot { white-space: nowrap; }
+@media (max-width: 819px) {
+  .hero__today-value .slot, .visit__value .slot, .timings-table .slot { display: block; }
+  .hero__today-value .slot-sep, .visit__value .slot-sep, .timings-table .slot-sep { display: none; }
 }
