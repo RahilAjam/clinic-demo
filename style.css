@@ -192,6 +192,39 @@ th { overflow-wrap: break-word; }
 .text-link:hover svg { transform: translateX(4px); }
 
 /* ============================================================
+   SELLER BANNER
+   ============================================================ */
+
+.seller-banner {
+  background: var(--navy-deep);
+  color: #fff;
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.seller-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  min-height: 44px;
+  padding-block: 7px;
+}
+.seller-banner__text { min-width: 0; font-weight: 600; }
+.seller-banner__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #fff;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 180ms ease, transform 180ms var(--ease);
+}
+.seller-banner__link:hover { background: var(--gold-ink); transform: translateY(-1px); }
+
+/* ============================================================
    HEADER & NAVIGATION
    ============================================================ */
 
@@ -402,17 +435,6 @@ th { overflow-wrap: break-word; }
 }
 .hero__actions .btn { width: 100%; }
 
-.hero__assurance {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  max-width: 42ch;
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-.hero__assurance svg { width: 16px; height: 16px; flex: none; color: var(--teal); margin-top: 3px; }
-
 .hero__media {
   position: relative;
   width: min(100%, 360px);
@@ -447,6 +469,14 @@ th { overflow-wrap: break-word; }
    ============================================================ */
 
 .trust { background: var(--paper); border-bottom: 1px solid var(--line); }
+.trust__note {
+  padding-top: 18px;
+  color: var(--gold-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
 .trust__grid { display: grid; }
 .trust__item {
   min-width: 0;
@@ -656,6 +686,7 @@ th { overflow-wrap: break-word; }
 
 .booking-form > .btn { width: 100%; margin-top: 20px; }
 .form__note { margin-top: 10px; color: var(--muted); font-size: 0.76rem; }
+.form__note--whatsapp { color: var(--navy); font-weight: 600; }
 .booking-form__result {
   margin-top: 18px;
   padding: 16px;
@@ -777,7 +808,24 @@ th { overflow-wrap: break-word; }
 .review { display: flex; flex-direction: column; gap: 14px; }
 .review__quote { color: var(--gold); font-family: var(--display); font-size: 3rem; line-height: 0.7; opacity: 0.7; }
 .review p { font-size: 0.96rem; line-height: 1.6; }
-.review__author { margin-top: auto; color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+.review__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: auto;
+}
+.review__badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.review__author { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
 .reviews__empty {
   padding: 30px 24px;
   border: 1px dashed var(--line);
@@ -910,6 +958,23 @@ th { overflow-wrap: break-word; }
 .map-card--embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ============================================================
+   SELLER CTA
+   ============================================================ */
+
+.seller-cta { background: var(--navy-deep); color: #fff; }
+.seller-cta__inner {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: 34px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01));
+  text-align: center;
+}
+.seller-cta .section__eyebrow { color: rgba(255, 255, 255, 0.72); }
+.seller-cta h2 { margin: 12px 0 24px; color: #fff; }
+
+/* ============================================================
    FOOTER
    ============================================================ */
 
@@ -983,6 +1048,10 @@ th { overflow-wrap: break-word; }
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reveal.is-visible.card:hover { transform: translateY(-3px); }
+}
+
 /* ============================================================
    BREAKPOINTS
    ============================================================ */
@@ -1011,6 +1080,7 @@ th { overflow-wrap: break-word; }
   .form__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .emergency { padding: 44px 38px; }
   .emergency .btn { width: auto; }
+  .seller-cta__inner { padding: 46px 40px; }
   .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

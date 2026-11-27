@@ -5,25 +5,23 @@
 window.SITE_DATA = {
   meta: {
     isFictionalSample: true,
-    sampleNote: "Fictional demo content. Replace with verified clinic details before launch.",
     imageNote: "Illustrative stock image — replace with a verified clinic photograph."
   },
 
   business: {
     name: "Lumen Dental",
     tagline: "A calmer way to care for your smile.",
-    phone: "+91 90000 00000",
-    whatsapp: "",
+    phone: "+91 96411 00957",
+    whatsapp: "919641100957",
     whatsappMessage: "Hi Lumen Dental, I would like to request an appointment. Please let me know what is available.",
     address: "12 Demo Street, Indiranagar, Bengaluru 560038",
     locality: "Indiranagar, Bengaluru",
-    email: "hello@lumenclinic.example",
+    email: "",
     timezone: "Asia/Kolkata",
-    themeColor: "#173b58",
-    rating: "",
-    reviewCount: "",
-    yearsOfPractice: "",
-    patientsServed: "",
+    rating: "4.8",
+    reviewCount: "250+",
+    yearsOfPractice: "10+ years",
+    patientsServed: "5,000+",
     schemaType: "Dentist",
     mapQuery: "Indiranagar, Bengaluru, India",
     mapLink: "https://www.google.com/maps/search/?api=1&query=Indiranagar%2C%20Bengaluru%2C%20India",
@@ -64,7 +62,11 @@ window.SITE_DATA = {
     { title: "Hear from the clinic", description: "Nothing is booked until a person confirms." }
   ],
 
-  reviews: [],
+  reviews: [
+    { author: "Sample patient A", text: "The dentist explained the options clearly and I never felt rushed.", sample: true },
+    { author: "Sample patient B", text: "Easy to understand, comfortable and well organised. I would come back.", sample: true },
+    { author: "Sample patient C", text: "Helpful team, clear timings and a calm place to ask questions.", sample: true }
+  ],
 
   faq: [
     { q: "How do I request an appointment?", a: "Use the form above to share your name, phone number, preferred service and a suitable time. You will see a request summary before anything is sent." },
@@ -83,8 +85,11 @@ window.SITE_DATA = {
 
   media: {
     hero: "assets/clinic-hero.jpg",
+    heroAlt: "Illustrative photograph of a clean, modern treatment room",
     care: "assets/care-team.jpg",
-    portrait: "assets/clinician.jpg"
+    careAlt: "Illustrative photograph of a healthcare team with a patient",
+    portrait: "assets/clinician.jpg",
+    portraitAlt: "Illustrative clinician portrait"
   },
 
   approach: [
@@ -104,8 +109,6 @@ window.SITE_DATA = {
   },
 
   labels: {
-    pageTitle: "Lumen Dental — Demo Website",
-    metaDescription: "Fictional dental clinic demo with sample services, hours and an appointment request flow.",
     demoName: "Lumen Dental",
     detailsPending: "Details to be confirmed",
     skipToContent: "Skip to content",
@@ -127,17 +130,17 @@ window.SITE_DATA = {
     heroCta: "Request an appointment",
     heroSecondary: "Call the clinic",
     heroSecondaryAlt: "Find the clinic",
-    heroAssurance: "Fictional demo — sample details shown for presentation",
     today: "Today's timings",
     closedToday: "Closed today",
     openNow: "Open now",
     closedNow: "Closed now",
     openDay: "Open",
     closedDay: "Closed",
-    ratingLabel: "Google rating",
+    ratingLabel: "Sample rating",
     yearsLabel: "Years of practice",
     patientsLabel: "Patients served",
     reviewsSuffix: "reviews",
+    sampleFigures: "Sample figures",
     slotSeparator: " · ",
 
     approachEyebrow: "Our approach",
@@ -153,7 +156,7 @@ window.SITE_DATA = {
     statusColumn: "Status",
 
     doctorTitle: "Meet your care team",
-    doctorBadge: "Sample care team",
+    doctorBadge: "Care team",
     teamPending: "Clinician details will appear here once verified.",
 
     bookingEyebrow: "Appointment",
@@ -181,6 +184,7 @@ window.SITE_DATA = {
     timeEvening: "Evening",
     formSubmit: "Prepare appointment request",
     formNote: "No appointment is confirmed until the clinic responds.",
+    formWhatsAppNote: "On your clinic's site, this request goes straight to your clinic's WhatsApp.",
     formError: "Please check the highlighted fields.",
     formNameError: "Enter your name.",
     formPhoneError: "Enter a valid phone number with at least 7 digits.",
@@ -188,7 +192,7 @@ window.SITE_DATA = {
     formDateError: "Choose a date that is not in the past.",
     formTimeError: "Choose a preferred time.",
     formReadyTitle: "Request ready to send",
-    formReadyText: "Copy these details and send them through your preferred contact method. Your appointment is not confirmed until the clinic replies.",
+    formReadyText: "Review the request, then send it on WhatsApp. Nothing is booked until the clinic replies.",
     formDemoTitle: "No live booking connected",
     formDemoText: "Copy this request and send it through your preferred contact method. Nothing has been booked yet.",
     formCopy: "Copy request",
@@ -201,9 +205,10 @@ window.SITE_DATA = {
     timingsSubtitle: "Sample hours for this demo.",
 
     reviewsEyebrow: "Reviews",
-    reviewsTitle: "What patients say",
-    reviewsSubtitle: "Verified patient feedback will appear here.",
-    reviewsEmpty: "No verified testimonials have been supplied for this demo.",
+    reviewsTitle: "Sample reviews",
+    reviewsSubtitle: "Sample reviews for this demo. Your clinic's real reviews will appear here.",
+    reviewsSampleBadge: "Sample review",
+    reviewsEmpty: "No reviews have been supplied for this demo.",
 
     faqEyebrow: "FAQ",
     faqTitle: "Frequently asked questions",
@@ -233,14 +238,24 @@ window.SITE_DATA = {
     footerExplore: "Explore",
     footerServices: "Services",
     footerContact: "Contact",
-    footerCopyright: "Fictional demo. Replace sample details before launch.",
-    footerNote: "Lumen Dental is a fictional sample business.",
-    sampleNote: "Fictional demo content. Replace all sample details and stock photography with verified clinic information and images.",
-    demoNote: "Demo website. Details to be confirmed with the clinic before launch."
+    footerCopyright: "Fictional sample clinic for demonstration."
   },
 
   developer: {
-    name: "Demo",
-    number: ""
+    name: "Molla Rahil Ajam",
+    number: "9641100957",
+    displayNumber: "96411 00957",
+    whatsapp: "919641100957",
+    message: "Hi Rahil, I saw your sample clinic website and I'm interested in one for my clinic.",
+    labels: {
+      bannerPrefix: "Sample website by Rahil",
+      bannerPrompt: "Want one for your clinic?",
+      bannerAction: "WhatsApp 96411 00957",
+      bannerAria: "WhatsApp Rahil about a website for your clinic",
+      ctaEyebrow: "Work together",
+      ctaTitle: "Want a website like this for your clinic?",
+      ctaButton: "WhatsApp Rahil",
+      footerCredit: "Demo website by Molla Rahil Ajam | 96411 00957"
+    }
   }
 };

@@ -44,10 +44,14 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim()) ? "mailto:" + String(email).trim() : "";
   }
 
-  function waUrl(message) {
-    var num = String(b.whatsapp || "").replace(/\D/g, "");
+  function waUrlTo(number, message) {
+    var num = String(number || "").replace(/\D/g, "");
     if (!num) return "";
-    return "https://wa.me/" + num + "?text=" + encodeURIComponent(message || b.whatsappMessage || "");
+    return "https://wa.me/" + num + "?text=" + encodeURIComponent(message || "");
+  }
+
+  function waUrl(message) {
+    return waUrlTo(b.whatsapp, message || b.whatsappMessage);
   }
 
   function actionLink(href, className, inner, label) {
@@ -159,6 +163,9 @@
   var waHref = waUrl(b.whatsappMessage);
   var mapHref = httpUrl(b.mapLink);
   var emailHref = mailUrl(b.email);
+  var dev = data.developer || {};
+  var devLabels = dev.labels || {};
+  var sellerWaHref = waUrlTo(dev.whatsapp || dev.number, dev.message);
   var imageNote = data.meta && data.meta.imageNote ? data.meta.imageNote : "";
   var media = data.media || {};
   var displayName = hasValue(b.name) ? b.name : (l.demoName || "Clinic Demo");
@@ -168,6 +175,15 @@
   var html = "";
 
   html += '<a class="skip-link" href="#main">' + esc(l.skipToContent || "Skip to content") + "</a>";
+
+  if (sellerWaHref) {
+    html += '<div class="seller-banner" role="region" aria-label="' + esc(devLabels.bannerAria || devLabels.bannerPrefix || "") + '">' +
+      '<div class="wrap seller-banner__inner">' +
+      '<span class="seller-banner__text">' + esc(devLabels.bannerPrefix) +
+      ' <span aria-hidden="true">·</span> ' + esc(devLabels.bannerPrompt) + "</span>" +
+      actionLink(sellerWaHref, "seller-banner__link", esc(devLabels.bannerAction), devLabels.bannerAria) +
+      "</div></div>";
+  }
 
   var navItems = [
     ["#treatments", l.navServices],
@@ -209,10 +225,9 @@
       ? actionLink(phoneHref, "btn btn--ghost", icon("phone") + "<span>" + esc(l.heroSecondary) + "</span>")
       : actionLink("#location", "btn btn--ghost", icon("pin") + "<span>" + esc(l.heroSecondaryAlt) + "</span>")) +
     "</div>" +
-    '<p class="hero__assurance">' + icon("shield") + "<span>" + esc(l.heroAssurance) + "</span></p>" +
     "</div>" +
     '<figure class="hero__media reveal">' +
-    (media.hero ? '<img src="' + esc(media.hero) + '" alt="Illustrative photograph of a clean, modern treatment room" width="1200" height="1500" fetchpriority="high" decoding="async">' : "") +
+    (media.hero ? '<img src="' + esc(media.hero) + '" alt="' + esc(media.heroAlt || "") + '" width="1200" height="1500" loading="eager" fetchpriority="high" decoding="async">' : "") +
     (imageNote ? '<figcaption class="sr-only">' + esc(imageNote) + "</figcaption>" : "") +
     "</figure></div></section>";
 
@@ -232,7 +247,9 @@
       return { title: a.title, description: a.description, approach: true };
     });
   }
-  html += '<section class="trust" aria-label="' + esc(l.approachEyebrow || "Our approach") + '"><div class="wrap trust__grid reveal">' +
+  html += '<section class="trust" aria-label="' + esc(l.approachEyebrow || "Our approach") + '"><div class="wrap">' +
+    (l.sampleFigures ? '<p class="trust__note">' + esc(l.sampleFigures) + "</p>" : "") +
+    '<div class="trust__grid reveal">' +
     trustItems.map(function (item) {
       if (item.approach) {
         return '<div class="trust__item trust__item--approach"><span class="trust__dot" aria-hidden="true"></span>' +
@@ -242,7 +259,7 @@
       return '<div class="trust__item"><div class="trust__value">' + esc(item.value) + "</div>" +
         '<div class="trust__label">' + esc(item.label) + "</div>" +
         (item.sub ? '<div class="trust__sub">' + esc(item.sub) + "</div>" : "") + "</div>";
-    }).join("") + "</div></section>";
+    }).join("") + "</div></div></section>";
 
   /* treatments */
   html += '<section class="section" id="treatments">' + "<div class=\"wrap\">" +
@@ -276,7 +293,7 @@
   var docPhoto = hasValue(doc.photo) ? doc.photo : media.portrait;
   html += '<section class="section section--tint" id="team"><div class="wrap doctor">' +
     '<figure class="doctor__media reveal">' +
-    (docPhoto ? '<img src="' + esc(docPhoto) + '" alt="Illustrative clinician portrait" width="800" height="1000" loading="lazy" decoding="async">' : "") +
+    (docPhoto ? '<img src="' + esc(docPhoto) + '" alt="' + esc(media.portraitAlt || "") + '" width="800" height="1000" loading="lazy" decoding="async">' : "") +
     (imageNote ? '<figcaption class="sr-only">' + esc(imageNote) + "</figcaption>" : "") +
     "</figure>" +
     '<div class="doctor__copy reveal"><span class="doctor__badge">' + esc(l.doctorBadge) + "</span>" +
@@ -303,7 +320,7 @@
     actionLink("#booking", "text-link", esc(l.navBook) + " " + icon("arrow")) +
     "</div>" +
     '<figure class="about__media reveal">' +
-    (media.care ? '<img src="' + esc(media.care) + '" alt="Illustrative photograph of a healthcare team with a patient" width="1100" height="1300" loading="lazy" decoding="async">' : "") +
+    (media.care ? '<img src="' + esc(media.care) + '" alt="' + esc(media.careAlt || "") + '" width="1100" height="1300" loading="lazy" decoding="async">' : "") +
     (imageNote ? '<figcaption class="sr-only">' + esc(imageNote) + "</figcaption>" : "") +
     "</figure></div></section>";
 
@@ -340,6 +357,7 @@
     "</div>" +
     '<button class="btn btn--primary btn--block" type="submit">' + icon("calendar") + "<span>" + esc(l.formSubmit) + "</span></button>" +
     '<p class="form__note">' + esc(l.formNote) + "</p>" +
+    (l.formWhatsAppNote ? '<p class="form__note form__note--whatsapp">' + esc(l.formWhatsAppNote) + "</p>" : "") +
     '<div class="booking-form__result" id="booking-result" role="status" aria-live="polite" hidden></div>' +
     "</form>" +
     '<div class="booking-aside reveal"><h3>' + esc(l.bookingAsideTitle) + "</h3>" +
@@ -379,7 +397,9 @@
     html += '<div class="reviews">' + realReviews.map(function (r) {
       return '<article class="card review reveal"><div class="review__quote" aria-hidden="true">' + esc(l.quoteMark) + "</div>" +
         "<p>" + esc(r.text) + "</p>" +
-        '<div class="review__author">' + esc(r.author) + "</div></article>";
+        '<div class="review__foot">' +
+        (r.sample && l.reviewsSampleBadge ? '<span class="review__badge">' + esc(l.reviewsSampleBadge) + "</span>" : "") +
+        '<span class="review__author">' + esc(r.author) + "</span></div></article>";
     }).join("") + "</div>";
   } else {
     html += '<div class="reviews__empty reveal"><p>' + esc(l.reviewsEmpty) + "</p></div>";
@@ -435,6 +455,15 @@
         '</div><p class="map-card__hint">' + esc(l.mapEmpty) + "</p></div>") +
     "</div></section>";
 
+  if (sellerWaHref) {
+    html += '<section class="section seller-cta" id="work-with-me"><div class="wrap">' +
+      '<div class="seller-cta__inner reveal">' +
+      (devLabels.ctaEyebrow ? '<div class="section__eyebrow">' + esc(devLabels.ctaEyebrow) + "</div>" : "") +
+      "<h2>" + esc(devLabels.ctaTitle) + "</h2>" +
+      actionLink(sellerWaHref, "btn btn--light", icon("whatsapp") + "<span>" + esc(devLabels.ctaButton) + "</span>", devLabels.bannerAria) +
+      "</div></div></section>";
+  }
+
   html += "</main>";
 
   /* footer */
@@ -459,8 +488,8 @@
     (emailHref ? '<a href="' + esc(emailHref) + '">' + esc(b.email) + "</a>" : "") +
     (waHref ? '<a href="' + esc(waHref) + '" target="_blank" rel="noopener noreferrer">' + esc(l.whatsapp) + "</a>" : "") +
     social + "</div></div>" +
-    '<div class="wrap footer__bottom"><p>© ' + year + " " + esc(displayName) + " · " + esc(l.footerCopyright) + "</p>" +
-    "<p>" + esc(data.meta && data.meta.isFictionalSample ? l.sampleNote : (l.demoNote || "")) + "</p></div></footer>";
+    '<div class="wrap footer__bottom"><p>© ' + year + " " + esc(displayName) + " · " + esc(l.footerCopyright) +
+    (devLabels.footerCredit ? " " + esc(devLabels.footerCredit) : "") + "</p></div></footer>";
 
   app.innerHTML = html;
 
@@ -481,19 +510,7 @@
       ? actionLink(waHref, "btn btn--ghost btn--block", icon("whatsapp") + "<span>" + esc(l.whatsapp) + "</span>")
       : actionLink("#location", "btn btn--ghost btn--block", icon("pin") + "<span>" + esc(l.navContact) + "</span>"));
 
-  /* metadata */
-  function setMeta(selector, value) {
-    var el = document.querySelector(selector);
-    if (el && value) el.setAttribute("content", value);
-  }
-  if (data.languages && data.languages.default) document.documentElement.lang = data.languages.default;
-  var theme = document.querySelector('meta[name="theme-color"]');
-  if (theme && b.themeColor) theme.setAttribute("content", b.themeColor);
-  document.title = hasValue(l.pageTitle) ? l.pageTitle : displayName;
-  setMeta('meta[name="description"]', hasValue(b.tagline) ? b.tagline : l.metaDescription);
-  setMeta('meta[property="og:title"]', document.title);
-  setMeta('meta[property="og:description"]', hasValue(b.tagline) ? b.tagline : (l.metaDescription || l.heroDescription));
-  setMeta('meta[property="og:site_name"]', displayName);
+  /* head metadata is static in index.html — never overwritten here */
 
   /* structured data — only verified values are emitted */
   (function addSchema() {
